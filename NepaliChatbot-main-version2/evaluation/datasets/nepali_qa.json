@@ -1,0 +1,1354 @@
+{
+ "name": "HyperNepaliQA",
+ "version": "1.0",
+ "description": "Nepali QA pairs with gold answers and gold evidence sentences, written against data/corpus/. type=single: answer in one passage; type=multi: needs 2-3 passages linked by a shared entity (the bridge entity is not named in the question). lang=en: English question over Nepali documents.",
+ "corpus": "data/corpus",
+ "questions": [
+  {
+   "id": "s01",
+   "question": "नेपालको कुल क्षेत्रफल कति छ?",
+   "answer": "१,४७,१८१ वर्ग किलोमिटर",
+   "aliases": [
+    "147181"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "geography",
+   "evidence": [
+    "कुल क्षेत्रफल १,४७,१८१ वर्ग किलोमिटर"
+   ]
+  },
+  {
+   "id": "s02",
+   "question": "नेपालको सबैभन्दा होचो स्थान कुन हो?",
+   "answer": "केचनाकलन",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "geography",
+   "evidence": [
+    "सबैभन्दा होचो स्थान झापा जिल्लाको केचनाकलन"
+   ]
+  },
+  {
+   "id": "s03",
+   "question": "केचनाकलनको उचाइ समुद्र सतहबाट कति छ?",
+   "answer": "५९ मिटर",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "geography",
+   "evidence": [
+    "केचनाकलनको उचाइ समुद्र सतहबाट करिब ५९ मिटर"
+   ]
+  },
+  {
+   "id": "s04",
+   "question": "पहाडी क्षेत्रले नेपालको कुल भूभागको कति प्रतिशत ओगट्छ?",
+   "answer": "६८ प्रतिशत",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "geography",
+   "evidence": [
+    "करिब ६८ प्रतिशत ओगट्छ"
+   ]
+  },
+  {
+   "id": "s05",
+   "question": "तराईलाई नेपालको अन्नभण्डार किन भनिन्छ?",
+   "answer": "उर्वर माटो",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "geography",
+   "evidence": [
+    "उर्वर माटोका कारण तराईलाई नेपालको अन्नभण्डार भनिन्छ"
+   ]
+  },
+  {
+   "id": "s06",
+   "question": "नेपालमा अधिकांश वर्षा कुन याममा हुन्छ?",
+   "answer": "मनसुन",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "geography",
+   "evidence": [
+    "असारदेखि भदौसम्मको मनसुन याममा"
+   ]
+  },
+  {
+   "id": "s07",
+   "question": "कोशी प्रदेशको राजधानी कुन हो?",
+   "answer": "विराटनगर",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "provinces",
+   "evidence": [
+    "यसको राजधानी विराटनगर हो"
+   ]
+  },
+  {
+   "id": "s08",
+   "question": "मधेश प्रदेशको राजधानी कुन हो?",
+   "answer": "जनकपुर",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "provinces",
+   "evidence": [
+    "मधेश प्रदेशको राजधानी धनुषा जिल्लाको जनकपुर हो"
+   ]
+  },
+  {
+   "id": "s09",
+   "question": "बागमती प्रदेशको राजधानी कहाँ छ?",
+   "answer": "हेटौंडा",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "provinces",
+   "evidence": [
+    "बागमती प्रदेशको राजधानी मकवानपुर जिल्लाको हेटौंडा हो"
+   ]
+  },
+  {
+   "id": "s10",
+   "question": "कर्णाली प्रदेशको राजधानी कुन हो?",
+   "answer": "वीरेन्द्रनगर",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "provinces",
+   "evidence": [
+    "कर्णाली प्रदेशको राजधानी सुर्खेत जिल्लाको वीरेन्द्रनगर हो"
+   ]
+  },
+  {
+   "id": "s11",
+   "question": "क्षेत्रफलका हिसाबले नेपालको सबैभन्दा ठूलो प्रदेश कुन हो?",
+   "answer": "कर्णाली प्रदेश",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "provinces",
+   "evidence": [
+    "क्षेत्रफलका हिसाबले कर्णाली प्रदेश नेपालको सबैभन्दा ठूलो प्रदेश हो"
+   ]
+  },
+  {
+   "id": "s12",
+   "question": "सुदूरपश्चिम प्रदेशमा कति जिल्ला छन्?",
+   "answer": "९ जिल्ला",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "provinces",
+   "evidence": [
+    "गरी ९ जिल्ला छन्"
+   ]
+  },
+  {
+   "id": "s13",
+   "question": "सगरमाथाको उचाइ कति मिटर छ?",
+   "answer": "८,८४८.८६ मिटर",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "mountains",
+   "evidence": [
+    "सगरमाथाको उचाइ ८,८४८.८६ मिटर कायम"
+   ]
+  },
+  {
+   "id": "s14",
+   "question": "सगरमाथाको पहिलो सफल आरोहण कसले गरेका थिए?",
+   "answer": "तेन्जिङ नोर्गे शेर्पा",
+   "aliases": [
+    "एडमन्ड हिलारी",
+    "Tenzing",
+    "Hillary"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "mountains",
+   "evidence": [
+    "तेन्जिङ नोर्गे शेर्पा र एडमन्ड हिलारीले"
+   ]
+  },
+  {
+   "id": "s15",
+   "question": "कञ्चनजङ्घा हिमालको उचाइ कति छ?",
+   "answer": "८,५८६ मिटर",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "mountains",
+   "evidence": [
+    "जसको उचाइ ८,५८६ मिटर छ"
+   ]
+  },
+  {
+   "id": "s16",
+   "question": "मानिसले चढेको पहिलो आठ हजार मिटरभन्दा अग्लो हिमाल कुन हो?",
+   "answer": "अन्नपूर्ण",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "mountains",
+   "evidence": [
+    "मानिसले चढेको पहिलो आठ हजार मिटरभन्दा अग्लो हिमाल हो"
+   ]
+  },
+  {
+   "id": "s17",
+   "question": "नेपालको सबैभन्दा लामो नदी कुन हो?",
+   "answer": "कर्णाली",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "rivers",
+   "evidence": [
+    "कर्णाली नेपालको सबैभन्दा लामो नदी हो"
+   ]
+  },
+  {
+   "id": "s18",
+   "question": "सात नदी मिलेर बनेकाले कोशी नदीलाई के भनिन्छ?",
+   "answer": "सप्तकोशी",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "rivers",
+   "evidence": [
+    "यसलाई सप्तकोशी भनिन्छ"
+   ]
+  },
+  {
+   "id": "s19",
+   "question": "तराईमा गण्डकी नदीलाई के भनिन्छ?",
+   "answer": "नारायणी",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "rivers",
+   "evidence": [
+    "तराईमा यसलाई नारायणी भनिन्छ"
+   ]
+  },
+  {
+   "id": "s20",
+   "question": "नेपालको सबैभन्दा गहिरो ताल कुन हो?",
+   "answer": "शे-फोक्सुण्डो",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "lakes",
+   "evidence": [
+    "शे-फोक्सुण्डो ताल नेपालको सबैभन्दा गहिरो ताल हो"
+   ]
+  },
+  {
+   "id": "s21",
+   "question": "फेवा तालको बीचको टापुमा कुन मन्दिर छ?",
+   "answer": "ताल बाराही",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "lakes",
+   "evidence": [
+    "टापुमा ताल बाराही मन्दिर छ"
+   ]
+  },
+  {
+   "id": "s22",
+   "question": "नेपालको सबैभन्दा पुरानो मिति खुलेको अभिलेख कुन राजाले राखेका थिए?",
+   "answer": "मानदेव",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "लिच्छवि राजा मानदेवले चाँगुनारायण मन्दिरमा राखेको अभिलेख"
+   ]
+  },
+  {
+   "id": "s23",
+   "question": "कैलाशकूट भवन कसले बनाएका थिए?",
+   "answer": "अंशुवर्मा",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "अंशुवर्माले कैलाशकूट भवन बनाएका थिए"
+   ]
+  },
+  {
+   "id": "s24",
+   "question": "भक्तपुरको न्यातपोल मन्दिर कसले बनाएका थिए?",
+   "answer": "भूपतीन्द्र मल्ल",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "भूपतीन्द्र मल्लले पाँच तले न्यातपोल मन्दिर बनाएका थिए"
+   ]
+  },
+  {
+   "id": "s25",
+   "question": "पृथ्वीनारायण शाहले काठमाडौं कुन सालमा विजय गरे?",
+   "answer": "१८२५",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "वि.सं. १८२५ मा इन्द्रजात्राको दिन काठमाडौं विजय गरे"
+   ]
+  },
+  {
+   "id": "s26",
+   "question": "दिव्य उपदेशमा नेपाललाई केको बीचको तरुल भनिएको छ?",
+   "answer": "दुई ढुङ्गा",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "दुई ढुङ्गाबीचको तरुल"
+   ]
+  },
+  {
+   "id": "s27",
+   "question": "नालापानीको युद्धमा अंग्रेज सेनाको सामना कसले गरेका थिए?",
+   "answer": "बलभद्र कुँवर",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "नालापानीको युद्धमा बलभद्र कुँवरले"
+   ]
+  },
+  {
+   "id": "s28",
+   "question": "सुगौली सन्धिबाट नेपालले कुन भूभाग गुमायो?",
+   "answer": "महाकाली नदीपश्चिम र मेची नदीपूर्वको भूभाग",
+   "aliases": [
+    "महाकाली",
+    "मेची"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "महाकाली नदीपश्चिम र मेची नदीपूर्वको भूभाग गुमायो"
+   ]
+  },
+  {
+   "id": "s29",
+   "question": "नेपालमा राणा शासन कति वर्ष चल्यो?",
+   "answer": "१०४ वर्ष",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "१०४ वर्षसम्म राणा शासन चल्यो"
+   ]
+  },
+  {
+   "id": "s30",
+   "question": "मुलुकी ऐन कसले जारी गरेका थिए?",
+   "answer": "जङ्गबहादुर राणा",
+   "aliases": [
+    "जङ्गबहादुर",
+    "Jung Bahadur"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "जङ्गबहादुर राणाले वि.सं. १९१० मा मुलुकी ऐन जारी"
+   ]
+  },
+  {
+   "id": "s31",
+   "question": "काठमाडौंको धरहरा कसले बनाएका थिए?",
+   "answer": "भीमसेन थापा",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "भीमसेन थापाले काठमाडौंमा धरहरा बनाएका थिए"
+   ]
+  },
+  {
+   "id": "s32",
+   "question": "नेपालको पहिलो निर्वाचित प्रधानमन्त्री को थिए?",
+   "answer": "विश्वेश्वरप्रसाद कोइराला",
+   "aliases": [
+    "बी.पी. कोइराला",
+    "कोइराला"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "विश्वेश्वरप्रसाद कोइराला पहिलो निर्वाचित प्रधानमन्त्री बने"
+   ]
+  },
+  {
+   "id": "s33",
+   "question": "नेपाललाई संघीय लोकतान्त्रिक गणतन्त्र कहिले घोषणा गरियो?",
+   "answer": "२०६५ जेठ १५",
+   "aliases": [
+    "जेठ १५"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "history",
+   "evidence": [
+    "वि.सं. २०६५ जेठ १५ गते पहिलो संविधान सभाको पहिलो बैठकले"
+   ]
+  },
+  {
+   "id": "s34",
+   "question": "नेपालको संविधान कहिले जारी भएको हो?",
+   "answer": "२०७२ असोज ३",
+   "aliases": [
+    "असोज ३"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "वि.सं. २०७२ असोज ३ गते जारी भएको हो"
+   ]
+  },
+  {
+   "id": "s35",
+   "question": "नेपालको संविधान २०७२ मा कति धारा छन्?",
+   "answer": "३०८",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "३५ भाग, ३०८ धारा र ९ अनुसूची"
+   ]
+  },
+  {
+   "id": "s36",
+   "question": "नेपालको संविधानमा कति वटा मौलिक हक छन्?",
+   "answer": "३१",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "३१ वटा मौलिक हक उल्लेख"
+   ]
+  },
+  {
+   "id": "s37",
+   "question": "नेपालमा कति स्थानीय तह छन्?",
+   "answer": "७५३",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "नेपालमा ७५३ स्थानीय तह छन्"
+   ]
+  },
+  {
+   "id": "s38",
+   "question": "प्रतिनिधि सभामा कति सदस्य हुन्छन्?",
+   "answer": "२७५",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "प्रतिनिधि सभामा २७५ सदस्य हुन्छन्"
+   ]
+  },
+  {
+   "id": "s39",
+   "question": "राष्ट्रिय सभाका सदस्यको पदावधि कति वर्षको हुन्छ?",
+   "answer": "छ वर्ष",
+   "aliases": [
+    "६ वर्ष"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "राष्ट्रिय सभाका सदस्यको पदावधि छ वर्षको हुन्छ"
+   ]
+  },
+  {
+   "id": "s40",
+   "question": "नेपालको सरकारी कामकाजको भाषा कुन हो?",
+   "answer": "नेपाली भाषा",
+   "aliases": [
+    "नेपाली"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "देवनागरी लिपिमा लेखिने नेपाली भाषा नेपालको सरकारी कामकाजको भाषा हो"
+   ]
+  },
+  {
+   "id": "s41",
+   "question": "सर्वोच्च अदालतको प्रमुखलाई के भनिन्छ?",
+   "answer": "प्रधान न्यायाधीश",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "constitution",
+   "evidence": [
+    "सर्वोच्च अदालतको प्रमुखलाई प्रधान न्यायाधीश भनिन्छ"
+   ]
+  },
+  {
+   "id": "s42",
+   "question": "दशैंको सातौं दिनलाई के भनिन्छ?",
+   "answer": "फूलपाती",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "culture",
+   "evidence": [
+    "सातौं दिनलाई फूलपाती भनिन्छ"
+   ]
+  },
+  {
+   "id": "s43",
+   "question": "तिहारलाई अर्को कुन नामले चिनिन्छ?",
+   "answer": "यमपञ्चक",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "culture",
+   "evidence": [
+    "तिहारलाई यमपञ्चक पनि भनिन्छ"
+   ]
+  },
+  {
+   "id": "s44",
+   "question": "छठ पर्वमा कुन देवताको पूजा गरिन्छ?",
+   "answer": "सूर्य",
+   "aliases": [
+    "छठी मैया"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "culture",
+   "evidence": [
+    "सूर्य देवता र छठी मैयाको पूजा"
+   ]
+  },
+  {
+   "id": "s45",
+   "question": "कुमारीको रथयात्रा कसले सुरु गरेका थिए?",
+   "answer": "जयप्रकाश मल्ल",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "culture",
+   "evidence": [
+    "जयप्रकाश मल्लले कुमारीको रथयात्रा सुरु गरेका थिए"
+   ]
+  },
+  {
+   "id": "s46",
+   "question": "गुरुङ समुदायले मनाउने ल्होसारलाई के भनिन्छ?",
+   "answer": "तमु ल्होसार",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "culture",
+   "evidence": [
+    "पुस १५ गते तमु ल्होसार"
+   ]
+  },
+  {
+   "id": "s47",
+   "question": "नेपालको पहिलो राष्ट्रिय निकुञ्ज कुन हो?",
+   "answer": "चितवन राष्ट्रिय निकुञ्ज",
+   "aliases": [
+    "चितवन"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "heritage",
+   "evidence": [
+    "चितवन राष्ट्रिय निकुञ्ज नेपालको पहिलो राष्ट्रिय निकुञ्ज हो"
+   ]
+  },
+  {
+   "id": "s48",
+   "question": "नेपालको सबैभन्दा सानो राष्ट्रिय निकुञ्ज कुन हो?",
+   "answer": "रारा राष्ट्रिय निकुञ्ज",
+   "aliases": [
+    "रारा"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "heritage",
+   "evidence": [
+    "नेपालको सबैभन्दा सानो राष्ट्रिय निकुञ्ज हो"
+   ]
+  },
+  {
+   "id": "s49",
+   "question": "शुक्लाफाँटा राष्ट्रिय निकुञ्ज कुन जनावरका लागि प्रसिद्ध छ?",
+   "answer": "बाह्रसिङ्गा",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "heritage",
+   "evidence": [
+    "बाह्रसिङ्गा मृगका लागि प्रसिद्ध"
+   ]
+  },
+  {
+   "id": "s50",
+   "question": "लुम्बिनी विश्व सम्पदा सूचीमा कुन सालमा परेको हो?",
+   "answer": "१९९७",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "heritage",
+   "evidence": [
+    "लुम्बिनी सन् १९९७ मा विश्व सम्पदा सूचीमा"
+   ]
+  },
+  {
+   "id": "s51",
+   "question": "नेपालको राष्ट्रिय पक्षी कुन हो?",
+   "answer": "डाँफे",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "heritage",
+   "evidence": [
+    "राष्ट्रिय पक्षी डाँफे हो"
+   ]
+  },
+  {
+   "id": "s52",
+   "question": "नेपालको राष्ट्रिय गानका रचनाकार को हुन्?",
+   "answer": "प्रदीपकुमार राई",
+   "aliases": [
+    "ब्याकुल माइला"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "heritage",
+   "evidence": [
+    "रचनाकार प्रदीपकुमार राई हुन्"
+   ]
+  },
+  {
+   "id": "s53",
+   "question": "जनगणना २०७८ अनुसार नेपालको कुल जनसंख्या कति छ?",
+   "answer": "२,९१,६४,५७८",
+   "aliases": [
+    "29164578"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "population",
+   "evidence": [
+    "नेपालको कुल जनसंख्या २,९१,६४,५७८ छ"
+   ]
+  },
+  {
+   "id": "s54",
+   "question": "नेपालमा कति भाषा मातृभाषाका रूपमा बोलिन्छन्?",
+   "answer": "१२४",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "population",
+   "evidence": [
+    "नेपालमा १२४ भाषा मातृभाषाका रूपमा बोलिन्छन्"
+   ]
+  },
+  {
+   "id": "s55",
+   "question": "नेपालको दोस्रो धेरै बोलिने भाषा कुन हो?",
+   "answer": "मैथिली",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "population",
+   "evidence": [
+    "यो दोस्रो धेरै बोलिने भाषा हो"
+   ]
+  },
+  {
+   "id": "s56",
+   "question": "नेपालको सबैभन्दा कम जनसंख्या भएको जिल्ला कुन हो?",
+   "answer": "मनाङ",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "population",
+   "evidence": [
+    "मनाङ नेपालको सबैभन्दा कम जनसंख्या भएको जिल्ला हो"
+   ]
+  },
+  {
+   "id": "s57",
+   "question": "नेपाल राष्ट्र बैंक कुन सालमा स्थापना भएको थियो?",
+   "answer": "२०१३",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "economy",
+   "evidence": [
+    "वि.सं. २०१३ वैशाख १४ गते स्थापना"
+   ]
+  },
+  {
+   "id": "s58",
+   "question": "नेपालमा सैद्धान्तिक रूपमा कति मेगावाट जलविद्युत् उत्पादन गर्न सकिन्छ?",
+   "answer": "८३,००० मेगावाट",
+   "aliases": [
+    "83000"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "economy",
+   "evidence": [
+    "करिब ८३,००० मेगावाट"
+   ]
+  },
+  {
+   "id": "s59",
+   "question": "नेपाल विश्व व्यापार संगठनको सदस्य कुन सालमा बनेको हो?",
+   "answer": "२००४",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "ne",
+   "topic": "economy",
+   "evidence": [
+    "नेपाल सन् २००४ मा विश्व व्यापार संगठनको सदस्य"
+   ]
+  },
+  {
+   "id": "m01",
+   "question": "विश्वको सबैभन्दा अग्लो हिमाल पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "कोशी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "mountains+provinces",
+   "evidence": [
+    "सगरमाथा विश्वकै सबैभन्दा अग्लो हिमाल हो र यो सोलुखुम्बु जिल्लामा पर्छ",
+    "सोलुखुम्बु, ओखलढुङ्गा, खोटाङ र उदयपुर गरी १४ जिल्ला छन्"
+   ]
+  },
+  {
+   "id": "m02",
+   "question": "नेपालको सबैभन्दा ठूलो ताल पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "कर्णाली प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "lakes+provinces",
+   "evidence": [
+    "रारा ताल मुगु जिल्लामा पर्छ",
+    "डोल्पा, मुगु, हुम्ला, जुम्ला"
+   ]
+  },
+  {
+   "id": "m03",
+   "question": "नेपालको सबैभन्दा गहिरो ताल पर्ने जिल्ला भएको प्रदेशको राजधानी कुन हो?",
+   "answer": "वीरेन्द्रनगर",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "lakes+provinces",
+   "evidence": [
+    "शे-फोक्सुण्डो ताल डोल्पा जिल्लामा पर्छ",
+    "कर्णाली प्रदेशको राजधानी सुर्खेत जिल्लाको वीरेन्द्रनगर हो"
+   ]
+  },
+  {
+   "id": "m04",
+   "question": "कञ्चनजङ्घा हिमाल पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "कोशी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "mountains+provinces",
+   "evidence": [
+    "कञ्चनजङ्घा ताप्लेजुङ जिल्लामा",
+    "ताप्लेजुङ, पाँचथर, इलाम, झापा"
+   ]
+  },
+  {
+   "id": "m05",
+   "question": "धौलागिरि हिमाल पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "गण्डकी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "mountains+provinces",
+   "evidence": [
+    "धौलागिरि हिमाल ८,१६७ मिटर अग्लो छ र म्याग्दी जिल्लामा पर्छ",
+    "मनाङ, मुस्ताङ, म्याग्दी, पर्वत"
+   ]
+  },
+  {
+   "id": "m06",
+   "question": "मनास्लु हिमाल पर्ने जिल्लामा जन्मेका राजाले काठमाडौं कुन सालमा विजय गरे?",
+   "answer": "१८२५",
+   "aliases": [],
+   "type": "multi",
+   "hops": 3,
+   "lang": "ne",
+   "topic": "mountains+history",
+   "evidence": [
+    "मनास्लु हिमाल ८,१६३ मिटर अग्लो छ र गोरखा जिल्लामा पर्छ",
+    "उनको जन्म वि.सं. १७७९ मा गोरखामा भएको थियो",
+    "वि.सं. १८२५ मा इन्द्रजात्राको दिन काठमाडौं विजय गरे"
+   ]
+  },
+  {
+   "id": "m07",
+   "question": "पृथ्वीनारायण शाहले काठमाडौं विजय गरेको दिन मनाइँदै गरेको जात्राको मुख्य आकर्षण के हो?",
+   "answer": "कुमारीको रथयात्रा",
+   "aliases": [
+    "कुमारी"
+   ],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "history+culture",
+   "evidence": [
+    "इन्द्रजात्राको दिन काठमाडौं विजय गरे",
+    "इन्द्रजात्राको मुख्य आकर्षण जीवित देवी कुमारीको रथयात्रा हो"
+   ]
+  },
+  {
+   "id": "m08",
+   "question": "चाँगुनारायण मन्दिर पर्ने जिल्लामा नेपाली नयाँ वर्षमा मनाइने जात्रा कुन हो?",
+   "answer": "बिस्केट जात्रा",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "history+culture",
+   "evidence": [
+    "चाँगुनारायण मन्दिर भक्तपुर जिल्लामा पर्छ",
+    "बिस्केट जात्रा भक्तपुरमा"
+   ]
+  },
+  {
+   "id": "m09",
+   "question": "एकसिङ्गे गैंडाका लागि प्रसिद्ध राष्ट्रिय निकुञ्ज पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "बागमती प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "heritage+provinces",
+   "evidence": [
+    "चितवन राष्ट्रिय निकुञ्ज मुख्य रूपमा चितवन जिल्लामा पर्छ",
+    "धादिङ, मकवानपुर र चितवन गरी १३ जिल्ला"
+   ]
+  },
+  {
+   "id": "m10",
+   "question": "बाह्रसिङ्गा मृगका लागि प्रसिद्ध निकुञ्ज पर्ने प्रदेशको राजधानी कुन हो?",
+   "answer": "गोदावरी",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "heritage+provinces",
+   "evidence": [
+    "शुक्लाफाँटा राष्ट्रिय निकुञ्ज कञ्चनपुर जिल्लामा पर्छ",
+    "राजधानी कैलाली जिल्लाको गोदावरी हो"
+   ]
+  },
+  {
+   "id": "m11",
+   "question": "तराईको सबैभन्दा ठूलो राष्ट्रिय निकुञ्ज पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "लुम्बिनी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "heritage+provinces",
+   "evidence": [
+    "बर्दिया राष्ट्रिय निकुञ्ज तराईको सबैभन्दा ठूलो राष्ट्रिय निकुञ्ज हो",
+    "दाङ, बाँके, बर्दिया र परासी"
+   ]
+  },
+  {
+   "id": "m12",
+   "question": "नेपालको सबैभन्दा होचो स्थान पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "कोशी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "geography+provinces",
+   "evidence": [
+    "झापा जिल्लाको केचनाकलन",
+    "ताप्लेजुङ, पाँचथर, इलाम, झापा"
+   ]
+  },
+  {
+   "id": "m13",
+   "question": "नेपालको सबैभन्दा कम जनसंख्या भएको जिल्लामा रहेको अग्लो ताल कुन हो?",
+   "answer": "तिलिचो ताल",
+   "aliases": [
+    "तिलिचो"
+   ],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "population+lakes",
+   "evidence": [
+    "मनाङ नेपालको सबैभन्दा कम जनसंख्या भएको जिल्ला हो",
+    "तिलिचो ताल मनाङ जिल्लामा"
+   ]
+  },
+  {
+   "id": "m14",
+   "question": "नेपालको दोस्रो ठूलो ताल भएको सहर कुन प्रदेशको राजधानी हो?",
+   "answer": "गण्डकी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "lakes+provinces",
+   "evidence": [
+    "फेवा ताल कास्की जिल्लाको पोखरामा पर्छ",
+    "गण्डकी प्रदेशको राजधानी कास्की जिल्लाको पोखरा हो"
+   ]
+  },
+  {
+   "id": "m15",
+   "question": "कुमारीको रथयात्रा सुरु गर्ने राजाको राज्य काठमाडौं कसले विजय गरे?",
+   "answer": "पृथ्वीनारायण शाह",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "culture+history",
+   "evidence": [
+    "जयप्रकाश मल्लले कुमारीको रथयात्रा सुरु गरेका थिए",
+    "इन्द्रजात्राको दिन काठमाडौं विजय गरे"
+   ]
+  },
+  {
+   "id": "m16",
+   "question": "नेपालको संविधान २०७२ जारी गर्ने राष्ट्रपति गणतन्त्र नेपालका कतिऔं राष्ट्रपति थिए?",
+   "answer": "पहिलो",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "constitution+history",
+   "evidence": [
+    "राष्ट्रपति डा. रामवरण यादवले जारी गरेका थिए",
+    "पहिलो राष्ट्रपति डा. रामवरण यादव भए"
+   ]
+  },
+  {
+   "id": "m17",
+   "question": "छठ पर्व निकै प्रसिद्ध भएको सहर कुन जिल्लामा पर्छ?",
+   "answer": "धनुषा",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "culture+provinces",
+   "evidence": [
+    "जनकपुरको छठ पर्व निकै प्रसिद्ध छ",
+    "धनुषा जिल्लाको जनकपुर हो"
+   ]
+  },
+  {
+   "id": "m18",
+   "question": "ल्होत्से हिमाल पर्ने जिल्लाको राष्ट्रिय निकुञ्जमा कुन दुर्लभ वन्यजन्तु पाइन्छन्?",
+   "answer": "हिउँ चितुवा",
+   "aliases": [
+    "रेड पाण्डा",
+    "डाँफे"
+   ],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "mountains+heritage",
+   "evidence": [
+    "ल्होत्से हिमाल ८,५१६ मिटर अग्लो छ र यो सगरमाथाको नजिकै सोलुखुम्बु जिल्लामा पर्छ",
+    "हिउँ चितुवा, रेड पाण्डा र डाँफे"
+   ]
+  },
+  {
+   "id": "m19",
+   "question": "मकालु हिमाल पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "कोशी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "mountains+provinces",
+   "evidence": [
+    "मकालु हिमाल ८,४८५ मिटर अग्लो छ र संखुवासभा जिल्लामा पर्छ",
+    "धनकुटा, तेह्रथुम, संखुवासभा"
+   ]
+  },
+  {
+   "id": "m20",
+   "question": "नेपालको सबैभन्दा धेरै जनसंख्या भएको जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "बागमती प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "population+provinces",
+   "evidence": [
+    "काठमाडौं नेपालको सबैभन्दा धेरै जनसंख्या भएको जिल्ला हो",
+    "भक्तपुर, काठमाडौं, नुवाकोट"
+   ]
+  },
+  {
+   "id": "m21",
+   "question": "पृथ्वीनारायण शाहको निधन भएको ठाउँ कुन प्रदेशमा पर्छ?",
+   "answer": "बागमती प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "history+provinces",
+   "evidence": [
+    "निधन वि.सं. १८३१ मा नुवाकोटमा",
+    "भक्तपुर, काठमाडौं, नुवाकोट, रसुवा"
+   ]
+  },
+  {
+   "id": "m22",
+   "question": "तिलिचो ताल पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "गण्डकी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "lakes+provinces",
+   "evidence": [
+    "तिलिचो ताल मनाङ जिल्लामा",
+    "कास्की, मनाङ, मुस्ताङ"
+   ]
+  },
+  {
+   "id": "m23",
+   "question": "सप्तकोशी पहाडबाट तराईमा झर्ने ठाउँ भएको जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "कोशी प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "rivers+provinces",
+   "evidence": [
+    "सुनसरी जिल्लाको चतरा",
+    "मोरङ, सुनसरी, धनकुटा"
+   ]
+  },
+  {
+   "id": "m24",
+   "question": "लाङटाङ राष्ट्रिय निकुञ्ज पर्ने जिल्ला कुन प्रदेशमा पर्छ?",
+   "answer": "बागमती प्रदेश",
+   "aliases": [],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "heritage+provinces",
+   "evidence": [
+    "लाङटाङ राष्ट्रिय निकुञ्ज रसुवा जिल्लामा",
+    "नुवाकोट, रसुवा, धादिङ"
+   ]
+  },
+  {
+   "id": "m25",
+   "question": "नेपालको पश्चिमी सिमाना छुट्याउने नदीपश्चिमको भूभाग कुन सन्धिबाट गुमाइयो?",
+   "answer": "सुगौली सन्धि",
+   "aliases": [
+    "सुगौली"
+   ],
+   "type": "multi",
+   "hops": 2,
+   "lang": "ne",
+   "topic": "rivers+history",
+   "evidence": [
+    "महाकाली नदीले नेपालको पश्चिमी सिमाना छुट्याउँछ",
+    "सुगौली सन्धिबाट नेपालले महाकाली नदीपश्चिम"
+   ]
+  },
+  {
+   "id": "e01",
+   "question": "What is the capital of Gandaki Province?",
+   "answer": "पोखरा",
+   "aliases": [
+    "Pokhara"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "provinces",
+   "evidence": [
+    "गण्डकी प्रदेशको राजधानी कास्की जिल्लाको पोखरा हो"
+   ]
+  },
+  {
+   "id": "e02",
+   "question": "Who issued the Muluki Ain?",
+   "answer": "जङ्गबहादुर राणा",
+   "aliases": [
+    "Jung Bahadur",
+    "जङ्गबहादुर"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "history",
+   "evidence": [
+    "जङ्गबहादुर राणाले वि.सं. १९१० मा मुलुकी ऐन जारी"
+   ]
+  },
+  {
+   "id": "e03",
+   "question": "How many members does the House of Representatives have?",
+   "answer": "२७५",
+   "aliases": [],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "constitution",
+   "evidence": [
+    "प्रतिनिधि सभामा २७५ सदस्य हुन्छन्"
+   ]
+  },
+  {
+   "id": "e04",
+   "question": "Which is the largest lake in Nepal?",
+   "answer": "रारा ताल",
+   "aliases": [
+    "Rara"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "lakes",
+   "evidence": [
+    "रारा ताल नेपालको सबैभन्दा ठूलो ताल हो"
+   ]
+  },
+  {
+   "id": "e05",
+   "question": "When was the Constitution of Nepal promulgated?",
+   "answer": "असोज ३",
+   "aliases": [
+    "2015",
+    "२०७२"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "constitution",
+   "evidence": [
+    "वि.सं. २०७२ असोज ३ गते जारी भएको हो"
+   ]
+  },
+  {
+   "id": "e06",
+   "question": "What is the national flower of Nepal?",
+   "answer": "लालीगुराँस",
+   "aliases": [
+    "rhododendron"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "heritage",
+   "evidence": [
+    "राष्ट्रिय फूल लालीगुराँस हो"
+   ]
+  },
+  {
+   "id": "e07",
+   "question": "What was the total population of Nepal in the census of 2078 BS?",
+   "answer": "२,९१,६४,५७८",
+   "aliases": [
+    "29164578",
+    "29,164,578"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "population",
+   "evidence": [
+    "नेपालको कुल जनसंख्या २,९१,६४,५७८ छ"
+   ]
+  },
+  {
+   "id": "e08",
+   "question": "Who fought the British army at the battle of Nalapani?",
+   "answer": "बलभद्र कुँवर",
+   "aliases": [
+    "Balbhadra"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "history",
+   "evidence": [
+    "नालापानीको युद्धमा बलभद्र कुँवरले"
+   ]
+  },
+  {
+   "id": "e09",
+   "question": "Which province contains the district where Mount Everest is located?",
+   "answer": "कोशी प्रदेश",
+   "aliases": [
+    "Koshi"
+   ],
+   "type": "multi",
+   "hops": 2,
+   "lang": "en",
+   "topic": "mountains+provinces",
+   "evidence": [
+    "सगरमाथा विश्वकै सबैभन्दा अग्लो हिमाल हो र यो सोलुखुम्बु जिल्लामा पर्छ",
+    "सोलुखुम्बु, ओखलढुङ्गा, खोटाङ र उदयपुर गरी १४ जिल्ला छन्"
+   ]
+  },
+  {
+   "id": "e10",
+   "question": "Which province contains the district where Rara Lake is located?",
+   "answer": "कर्णाली प्रदेश",
+   "aliases": [
+    "Karnali"
+   ],
+   "type": "multi",
+   "hops": 2,
+   "lang": "en",
+   "topic": "lakes+provinces",
+   "evidence": [
+    "रारा ताल मुगु जिल्लामा पर्छ",
+    "डोल्पा, मुगु, हुम्ला, जुम्ला"
+   ]
+  },
+  {
+   "id": "e11",
+   "question": "Which festival was going on when Prithvi Narayan Shah conquered Kathmandu?",
+   "answer": "इन्द्रजात्रा",
+   "aliases": [
+    "Indra Jatra"
+   ],
+   "type": "single",
+   "hops": 1,
+   "lang": "en",
+   "topic": "history",
+   "evidence": [
+    "इन्द्रजात्राको दिन काठमाडौं विजय गरे"
+   ]
+  },
+  {
+   "id": "e12",
+   "question": "In which province is the national park famous for the one-horned rhinoceros?",
+   "answer": "बागमती प्रदेश",
+   "aliases": [
+    "Bagmati"
+   ],
+   "type": "multi",
+   "hops": 2,
+   "lang": "en",
+   "topic": "heritage+provinces",
+   "evidence": [
+    "चितवन राष्ट्रिय निकुञ्ज मुख्य रूपमा चितवन जिल्लामा पर्छ",
+    "धादिङ, मकवानपुर र चितवन गरी १३ जिल्ला"
+   ]
+  }
+ ]
+}

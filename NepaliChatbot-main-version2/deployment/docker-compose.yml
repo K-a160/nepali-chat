@@ -1,0 +1,56 @@
+# Full stack: Ollama (models) + chatbot API/UI + Nginx
+#   docker compose -f deployment/docker-compose.yml up -d
+#   docker compose -f deployment/docker-compose.yml exec ollama ollama pull gemma3:1b
+#   open http://localhost:8080
+# Model and embedding settings are in deployment/.env.production.
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: nepali-chatbot-ollama
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+  chatbot:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: nepali-chatbot-api
+    env_file:
+      - path: ./.env.production
+        required: false
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - chatbot_data:/app/data/vector_store
+      - chatbot_graph:/app/data/hypergraph
+      - chatbot_docs:/app/data/documents
+      - chatbot_db:/app/data/db
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: nepali-chatbot-nginx
+    ports:
+      - "8080:80"   # open http://localhost:8080
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - chatbot
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  chatbot_data:
+  chatbot_graph:
+  chatbot_docs:
+  chatbot_db:

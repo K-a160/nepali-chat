@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+deployment/.env.production
+logs/
+*.log
+
+# runtime data (rebuild with: python scripts/build_index.py)
+data/chatbot.db*
+data/documents/
+data/vector_store/
+data/hypergraph/
+evaluation/eval_results/
+evaluation/results/dev/
+.DS_Store

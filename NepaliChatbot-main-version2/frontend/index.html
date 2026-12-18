@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="HyperNepaliRAG — नेपाली च्याटबट, हाइपरग्राफ ज्ञान आधारित उत्तर" />
+  <title>HyperNepaliRAG | नेपाली च्याटबट</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇳🇵</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#messageInput">Skip to message box</a>
+
+  <div class="app-container">
+
+    <!-- ===================== SIDEBAR (drawer on small screens) ===================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Conversations and knowledge base">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon" aria-hidden="true">🇳🇵</span>
+          <div class="logo-text">
+            <h1>नेपाली च्याटबट</h1>
+            <p>HyperNepaliRAG</p>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-close" id="btnCloseSidebar" aria-label="Close menu">✕</button>
+      </div>
+
+      <button class="btn-new-chat" id="btnNewChat">
+        <span aria-hidden="true">＋</span>
+        <span>नयाँ कुराकानी <small>New chat</small></span>
+      </button>
+
+      <!-- Past conversations -->
+      <section class="panel history-panel" aria-labelledby="historyTitle">
+        <div class="panel-header">
+          <h3 id="historyTitle">पुराना कुराकानी <small>Past chats</small></h3>
+          <button class="icon-btn" id="btnRefreshHistory" aria-label="Refresh history" title="Refresh">↻</button>
+        </div>
+        <div class="history-list" id="historyList" role="list">
+          <p class="empty-note">कुनै पुरानो कुराकानी छैन।<br /><small>No past conversations.</small></p>
+        </div>
+      </section>
+
+      <!-- Knowledge base -->
+      <section class="panel rag-panel" aria-labelledby="ragTitle">
+        <div class="panel-header">
+          <h3 id="ragTitle">📚 ज्ञान आधार <small>Knowledge base</small></h3>
+          <label class="switch" title="Use documents when answering">
+            <input type="checkbox" id="ragToggle" aria-label="Use documents (RAG)" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="mode-picker" role="radiogroup" aria-label="Retrieval mode">
+          <span class="mode-label">खोज विधि <small>Retrieval</small></span>
+          <div class="segmented">
+            <button role="radio" class="seg-btn" data-mode="chunk" aria-checked="false" title="Conventional RAG: vector search over chunks">Chunk</button>
+            <button role="radio" class="seg-btn" data-mode="hypergraph" aria-checked="false" title="Entity hypergraph + multi-hop expansion">Hyper</button>
+            <button role="radio" class="seg-btn" data-mode="hybrid" aria-checked="false" title="Both, fused">Hybrid</button>
+          </div>
+        </div>
+
+        <div class="graph-stats" id="graphStats" aria-live="polite"></div>
+
+        <input type="file" id="fileInput" accept=".pdf,.txt,.md" hidden />
+        <div class="upload-drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Upload a document">
+          <span class="upload-icon" aria-hidden="true">📤</span>
+          <p>फाइल ड्र्याग गर्नुहोस् वा <span class="link-like">छान्नुहोस्</span></p>
+          <small>PDF · TXT · MD — max 50MB</small>
+        </div>
+        <div class="upload-progress" id="uploadProgress" hidden>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <span id="progressLabel">प्रक्रिया हुँदैछ...</span>
+        </div>
+
+        <div class="doc-list" id="docList">
+          <p class="empty-note">कुनै दस्तावेज छैन।<br /><small>No documents indexed.</small></p>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">
+        <p>🎓 Thesis project · FastAPI · Ollama</p>
+        <p id="footerEmbed" class="muted"></p>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="chat-main">
+
+      <nav class="main-tabs" role="tablist" aria-label="Sections">
+        <button class="icon-btn menu-btn" id="btnMenu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <button class="main-tab active" role="tab" id="tabChat" data-tab="chat" aria-selected="true" aria-controls="panelChat">💬 <span>Chat</span></button>
+        <button class="main-tab" role="tab" id="tabCompare" data-tab="compare" aria-selected="false" aria-controls="panelCompare">🔬 <span>Compare</span></button>
+        <button class="main-tab" role="tab" id="tabTranslate" data-tab="translate" aria-selected="false" aria-controls="panelTranslate">🌐 <span>Translate</span></button>
+      </nav>
+
+      <!-- ==================== CHAT ==================== -->
+      <section class="tab-panel" id="panelChat" role="tabpanel" aria-labelledby="tabChat">
+        <header class="chat-header">
+          <div class="header-left">
+            <h2>नेपाली भाषा बुद्धिमान च्याटबट</h2>
+            <p>Hypergraph-based knowledge · <span id="statusDisplay" class="status-badge status-idle">तयार</span></p>
+          </div>
+          <div class="header-right">
+            <label class="lang-label" for="chatLanguageSelect">Reply in</label>
+            <select id="chatLanguageSelect" class="language-select">
+              <option value="ne">🇳🇵 नेपाली</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="zh">🇨🇳 中文</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="ar">🇸🇦 العربية</option>
+            </select>
+            <span class="model-badge" id="modelBadge" title="Chat model">Ollama</span>
+          </div>
+        </header>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <!-- welcome screen is rendered by app.js -->
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator" hidden>
+          <div class="typing-avatar" aria-hidden="true">🤖</div>
+          <div class="typing-bubble" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="typing-text">सोच्दैछ... <small>(thinking)</small></span>
+        </div>
+
+        <div class="error-banner" id="errorBanner" role="alert" hidden>
+          <span aria-hidden="true">⚠️</span>
+          <span id="errorMessage">माफ गर्नुहोस्, त्रुटि भयो।</span>
+          <button class="icon-btn" id="btnHideError" aria-label="Dismiss error">✕</button>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="input-wrapper">
+            <label for="messageInput" class="sr-only">Message</label>
+            <textarea id="messageInput" class="message-input" rows="1" maxlength="2000"
+              placeholder="यहाँ प्रश्न लेख्नुहोस्... (any language)"></textarea>
+            <div class="input-actions">
+              <span class="char-count" id="charCount">0/2000</span>
+              <button class="btn-send" id="btnSend" disabled aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="input-hint">Enter पठाउन · Shift+Enter नयाँ लाइन <span class="hide-sm">(Enter to send, Shift+Enter for a new line)</span></p>
+        </div>
+      </section>
+
+      <!-- ==================== COMPARE (retrieval lab) ==================== -->
+      <section class="tab-panel hidden" id="panelCompare" role="tabpanel" aria-labelledby="tabCompare">
+        <header class="chat-header">
+          <div class="header-left">
+            <h2>🔬 Retrieval Compare</h2>
+            <p>Chunk RAG vs HyperNepaliRAG vs Hybrid — एउटै प्रश्नमा कुन विधिले के ल्याउँछ</p>
+          </div>
+        </header>
+        <div class="compare-content">
+          <form class="compare-form" id="compareForm">
+            <label for="compareInput" class="sr-only">Question</label>
+            <input id="compareInput" class="compare-input" type="text" maxlength="500"
+              placeholder="उदाहरण: विश्वको सबैभन्दा अग्लो हिमाल पर्ने जिल्ला कुन प्रदेशमा पर्छ?" />
+            <label class="lang-label" for="compareK">k</label>
+            <select id="compareK" class="language-select k-select">
+              <option>3</option><option selected>5</option><option>8</option>
+            </select>
+            <button class="btn-primary" type="submit" id="btnCompare">Compare</button>
+          </form>
+          <div class="compare-examples" id="compareExamples"></div>
+          <p class="compare-entities" id="compareEntities"></p>
+          <div class="compare-grid" id="compareGrid">
+            <p class="empty-note">प्रश्न लेखेर <b>Compare</b> थिच्नुहोस्। यसले LLM प्रयोग गर्दैन — खोजिएका अनुच्छेद मात्र देखाउँछ।
+              <br /><small>Runs retrieval only (no LLM), so it is fast and shows exactly what each method finds.</small></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TRANSLATE ==================== -->
+      <section class="tab-panel hidden" id="panelTranslate" role="tabpanel" aria-labelledby="tabTranslate">
+        <header class="chat-header">
+          <div class="header-left">
+            <h2>🌐 Language Translator</h2>
+            <p>भाषा अनुवादक — Translate text or scan documents</p>
+          </div>
+        </header>
+
+        <div class="subtab-bar" role="tablist">
+          <button class="subtab-btn active" id="subtabText" data-subtab="text" role="tab" aria-selected="true">✏️ Text <small>Type to translate</small></button>
+          <button class="subtab-btn" id="subtabDoc" data-subtab="document" role="tab" aria-selected="false">📄 Document / Image <small>Scan &amp; translate</small></button>
+        </div>
+
+        <div class="translate-content" id="translateTextPanel">
+          <div class="translate-lang-bar">
+            <select id="sourceLang" class="language-select lang-wide" aria-label="Source language">
+              <option value="auto">🔍 Auto-detect</option>
+              <option value="ne">🇳🇵 नेपाली</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="zh">🇨🇳 中文</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="ru">🇷🇺 Русский</option>
+            </select>
+            <button class="btn-swap-langs" id="btnSwapLangs" aria-label="Swap languages" title="Swap languages">⇄</button>
+            <select id="targetLang" class="language-select lang-wide" aria-label="Target language">
+              <option value="ne">🇳🇵 नेपाली</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="zh">🇨🇳 中文</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="ru">🇷🇺 Русский</option>
+            </select>
+          </div>
+
+          <div class="translate-workspace">
+            <div class="translate-box">
+              <label for="sourceText" class="sr-only">Text to translate</label>
+              <textarea id="sourceText" class="translate-textarea" maxlength="5000" placeholder="Enter text to translate here... (any language)"></textarea>
+              <div class="translate-box-footer">
+                <span class="char-count" id="sourceCharCount">0 / 5000</span>
+                <button class="btn-text-sm" id="btnClearSource">✕ Clear</button>
+              </div>
+            </div>
+            <div class="translate-arrow">
+              <button class="btn-translate" id="btnTranslate">🌐 Translate</button>
+            </div>
+            <div class="translate-box output-box">
+              <div id="translationOutput" class="translate-output" aria-live="polite">
+                <span class="output-placeholder">Translation will appear here...</span>
+              </div>
+              <div class="translate-box-footer">
+                <span class="char-count" id="translatedCharCount"></span>
+                <button class="btn-text-sm" id="btnCopyTranslation" hidden>📋 Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="translate-error" id="translateError" role="alert" hidden>
+            <span aria-hidden="true">⚠️</span>
+            <span id="translateErrorMsg">Translation failed.</span>
+            <button class="icon-btn" id="btnHideTranslateError" aria-label="Dismiss">✕</button>
+          </div>
+        </div>
+
+        <div class="translate-content hidden" id="translateDocPanel">
+          <div class="translate-lang-bar">
+            <label class="lang-label" for="docTargetLang">Translate to</label>
+            <select id="docTargetLang" class="language-select lang-wide">
+              <option value="ne">🇳🇵 नेपाली</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="zh">🇨🇳 中文</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="ru">🇷🇺 Русский</option>
+            </select>
+            <span class="lang-hint">PDF or image (JPG, PNG, WEBP) · Max 10MB</span>
+          </div>
+
+          <input type="file" id="docFileInput" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif" hidden />
+          <div class="doc-drop-zone" id="docDropZone" role="button" tabindex="0" aria-label="Choose a file to translate">
+            <div class="doc-drop-content">
+              <span class="upload-icon" aria-hidden="true">📄</span>
+              <p>Drag &amp; drop your file here</p>
+              <p class="doc-drop-sub">PDF · JPG · PNG · WEBP · GIF</p>
+              <span class="btn-primary">Browse file</span>
+            </div>
+          </div>
+
+          <div class="doc-progress" id="docProgress" hidden>
+            <div class="progress-bar"><div class="progress-fill" id="docProgressFill"></div></div>
+            <span id="docProgressLabel">Processing...</span>
+          </div>
+
+          <div class="doc-results" id="docResults" hidden>
+            <div class="doc-result-header">
+              <span id="docResultFilename" class="doc-filename"></span>
+              <button class="btn-text-sm" id="btnResetDoc">↺ Translate another</button>
+            </div>
+            <div class="doc-result-grid">
+              <div class="doc-result-section">
+                <h4>📝 Original text</h4>
+                <div class="doc-result-text" id="docOriginalText"></div>
+              </div>
+              <div class="doc-result-section">
+                <h4>🌐 Translated text</h4>
+                <div class="doc-result-text" id="docTranslatedText"></div>
+                <button class="btn-copy-doc" id="btnCopyDoc">📋 Copy translation</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="translate-error" id="docTranslateError" role="alert" hidden>
+            <span aria-hidden="true">⚠️</span>
+            <span id="docTranslateErrorMsg">Translation failed.</span>
+            <button class="icon-btn" id="btnHideDocError" aria-label="Dismiss">✕</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
